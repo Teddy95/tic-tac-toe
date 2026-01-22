@@ -1,0 +1,310 @@
+.app {
+  width: 100%;
+}
+
+/* Tic Tac Toe Container */
+.tic-tac-toe {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-lg);
+  animation: fadeIn var(--transition-slow);
+}
+
+/* Header */
+.game-header {
+  text-align: center;
+}
+
+.game-title {
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  margin: 0;
+  display: flex;
+  gap: var(--spacing-sm);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.title-x {
+  color: var(--player-x);
+  text-shadow: 0 0 20px var(--player-x-glow);
+}
+
+.title-o {
+  color: var(--player-o);
+  text-shadow: 0 0 20px var(--player-o-glow);
+}
+
+/* Scoreboard */
+.scoreboard {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-md);
+  width: 100%;
+  max-width: 500px;
+}
+
+.score-item {
+  background: var(--surface);
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  transition: all var(--transition-normal);
+}
+
+.score-item:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+}
+
+.score-item.player-x {
+  border-color: var(--player-x);
+}
+
+.score-item.player-o {
+  border-color: var(--player-o);
+}
+
+.score-label {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.score-value {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.score-item.player-x .score-value {
+  color: var(--player-x);
+}
+
+.score-item.player-o .score-value {
+  color: var(--player-o);
+}
+
+/* Game Status */
+.game-status {
+  width: 100%;
+  max-width: 500px;
+}
+
+.status-message {
+  background: var(--surface);
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border);
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  animation: scaleIn var(--transition-normal);
+}
+
+.winner-message {
+  border-color: var(--success);
+  background: linear-gradient(135deg, var(--surface) 0%, rgba(16, 185, 129, 0.1) 100%);
+  animation: pulse var(--transition-slow) infinite;
+}
+
+.emoji {
+  font-size: 1.5rem;
+}
+
+.player-x {
+  color: var(--player-x);
+}
+
+.player-o {
+  color: var(--player-o);
+}
+
+/* Board */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-sm);
+  width: 100%;
+  max-width: 500px;
+  aspect-ratio: 1;
+  padding: var(--spacing-md);
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--border);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Cell */
+.cell {
+  background: var(--background);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 3rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+.cell:not(:disabled):hover {
+  background: var(--surface-light);
+  border-color: var(--primary);
+  transform: scale(1.05);
+  box-shadow: 0 5px 15px rgba(99, 102, 241, 0.3);
+}
+
+.cell:disabled {
+  cursor: default;
+}
+
+.cell.filled {
+  cursor: not-allowed;
+}
+
+.cell-value {
+  animation: scaleIn var(--transition-normal);
+  position: relative;
+  z-index: 1;
+}
+
+.cell-value.x {
+  color: var(--player-x);
+  text-shadow: 0 0 20px var(--player-x-glow);
+}
+
+.cell-value.o {
+  color: var(--player-o);
+  text-shadow: 0 0 20px var(--player-o-glow);
+}
+
+.cell.winning {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.2) 0%, rgba(16, 185, 129, 0.05) 100%);
+  border-color: var(--success);
+  animation: glow var(--transition-slow) infinite;
+}
+
+.cell.winning .cell-value {
+  animation: pulse var(--transition-slow) infinite;
+}
+
+/* Game Controls */
+.game-controls {
+  display: flex;
+  gap: var(--spacing-md);
+  width: 100%;
+  max-width: 500px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  flex: 1;
+  min-width: 150px;
+  padding: var(--spacing-md) var(--spacing-lg);
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  transition: all var(--transition-normal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+}
+
+.btn-secondary {
+  background: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-dark) 100%);
+  color: white;
+}
+
+.btn-secondary:hover {
+  background: linear-gradient(135deg, var(--secondary-dark) 0%, var(--secondary) 100%);
+}
+
+/* Responsive Design */
+@media (max-width: 640px) {
+  .game-title {
+    font-size: 2rem;
+  }
+
+  .scoreboard {
+    gap: var(--spacing-sm);
+  }
+
+  .score-item {
+    padding: var(--spacing-sm);
+  }
+
+  .score-value {
+    font-size: 1.5rem;
+  }
+
+  .status-message {
+    font-size: 1rem;
+    padding: var(--spacing-sm);
+  }
+
+  .board {
+    gap: var(--spacing-xs);
+    padding: var(--spacing-sm);
+  }
+
+  .cell {
+    font-size: 2rem;
+  }
+
+  .btn {
+    min-width: 120px;
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: 0.875rem;
+  }
+
+  .game-controls {
+    gap: var(--spacing-sm);
+  }
+}
+
+@media (max-width: 400px) {
+  .game-title {
+    font-size: 1.5rem;
+  }
+
+  .cell {
+    font-size: 1.5rem;
+  }
+
+  .board {
+    max-width: 350px;
+  }
+}

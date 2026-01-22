@@ -73,7 +73,36 @@ Follow these steps to get the application running on your local machine:
 
 ## 🎯 Running the Application
 
-### Development Mode
+### 🚀 Quick Start (Without Node.js)
+
+**For end users who just want to play the game without installing Node.js:**
+
+The repository includes pre-built start scripts that work without Node.js installation. You only need Python (usually pre-installed on most systems).
+
+#### Windows
+Double-click `start.bat` or run in Command Prompt:
+```cmd
+start.bat
+```
+
+#### Linux / macOS
+Run in Terminal:
+```bash
+./start.sh
+```
+
+The game will automatically open at `http://localhost:8000` in your default browser.
+
+**Requirements:**
+- Python 3.x (check with `python --version` or `python3 --version`)
+- If Python is not installed:
+  - **Windows**: Download from [python.org](https://www.python.org/downloads/)
+  - **macOS**: `brew install python3`
+  - **Linux**: `sudo apt-get install python3` (Ubuntu/Debian) or `sudo dnf install python3` (Fedora)
+
+---
+
+### 👨‍💻 Development Mode (For Developers)
 
 To start the development server with hot module replacement:
 
@@ -118,20 +147,27 @@ This serves the built application from the `dist/` folder, allowing you to test 
 
 ```
 tic-tac-toe/
+├── dist/                # Production build output (generated)
 ├── public/              # Static assets
 │   └── logo.svg        # Application logo (also used as favicon)
 ├── src/
 │   ├── components/      # React components
 │   │   ├── Board.tsx   # Game board component
 │   │   ├── Cell.tsx    # Individual cell component
-│   │   ├── ScoreBoard.tsx  # Score display component
-│   │   └── TicTacToe.tsx   # Main game component with logic
+│   │   ├── ScoreBoard.tsx     # Score display component
+│   │   ├── LanguageSwitcher.tsx  # Language toggle component
+│   │   └── TicTacToe.tsx      # Main game component with logic
+│   ├── i18n/           # Internationalization
+│   │   ├── translations.ts    # DE/EN translations
+│   │   └── LanguageContext.tsx # Language state management
 │   ├── gameLogic.ts    # Core game logic (winner detection, etc.)
 │   ├── types.ts        # TypeScript type definitions
 │   ├── App.tsx         # Root application component
 │   ├── App.css         # Component styles
 │   ├── index.css       # Global styles and CSS variables
 │   └── main.tsx        # Application entry point
+├── start.bat           # Windows start script (no Node.js needed)
+├── start.sh            # Linux/macOS start script (no Node.js needed)
 ├── index.html          # HTML template
 ├── package.json        # Project dependencies and scripts
 ├── tsconfig.json       # TypeScript configuration
@@ -141,11 +177,16 @@ tic-tac-toe/
 
 ### Key Files Explained
 
+- **`start.bat`** / **`start.sh`**: Simple start scripts for running without Node.js (uses Python)
 - **`src/types.ts`**: TypeScript interfaces and types for type-safe development
 - **`src/gameLogic.ts`**: Pure functions for game logic (winner detection, board utilities)
+- **`src/i18n/translations.ts`**: German and English translations for all UI text
+- **`src/i18n/LanguageContext.tsx`**: React Context for managing language state
 - **`src/components/TicTacToe.tsx`**: Main component managing game state and user interactions
+- **`src/components/LanguageSwitcher.tsx`**: Language toggle button with flag icons
 - **`src/App.css`**: All component-specific styles with CSS custom properties
 - **`src/index.css`**: Global styles, CSS variables (color scheme, spacing, etc.), and animations
+- **`dist/`**: Production build folder (created by `npm run build`)
 
 ## 🎨 Customization
 

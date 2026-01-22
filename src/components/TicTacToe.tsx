@@ -3,6 +3,8 @@ import type { GameState } from '../types';
 import { createEmptyBoard, checkWinner, isBoardFull } from '../gameLogic';
 import { Board } from './Board';
 import { ScoreBoard } from './ScoreBoard';
+import { LanguageSwitcher } from './LanguageSwitcher';
+import { useLanguage } from '../i18n/LanguageContext';
 
 const initialGameState: GameState = {
   board: createEmptyBoard(),
@@ -18,6 +20,7 @@ const initialGameState: GameState = {
 
 export const TicTacToe = () => {
   const [gameState, setGameState] = useState<GameState>(initialGameState);
+  const { t } = useLanguage();
 
   const handleCellClick = useCallback(
     (index: number) => {
@@ -86,10 +89,11 @@ export const TicTacToe = () => {
     <div className="tic-tac-toe">
       <header className="game-header">
         <h1 className="game-title">
-          <span className="title-x">Tic</span>
-          <span className="title-o">Tac</span>
-          <span className="title-x">Toe</span>
+          <span className="title-x">{t.title.tic}</span>
+          <span className="title-o">{t.title.tac}</span>
+          <span className="title-x">{t.title.toe}</span>
         </h1>
+        <LanguageSwitcher />
       </header>
 
       <ScoreBoard scores={gameState.scores} />
@@ -100,20 +104,20 @@ export const TicTacToe = () => {
             {gameState.winner === 'Draw' ? (
               <>
                 <span className="emoji">🤝</span>
-                <span>It's a Draw!</span>
+                <span>{t.gameStatus.draw}</span>
               </>
             ) : (
               <>
                 <span className="emoji">🎉</span>
                 <span>
-                  Player <strong className={`player-${gameState.winner.toLowerCase()}`}>{gameState.winner}</strong> wins!
+                  {t.gameStatus.winner} <strong className={`player-${gameState.winner.toLowerCase()}`}>{gameState.winner}</strong> {t.gameStatus.wins}
                 </span>
               </>
             )}
           </div>
         ) : (
           <div className="status-message">
-            Current Player:{' '}
+            {t.gameStatus.currentPlayer}{' '}
             <strong className={`player-${gameState.currentPlayer.toLowerCase()}`}>{gameState.currentPlayer}</strong>
           </div>
         )}
@@ -123,10 +127,10 @@ export const TicTacToe = () => {
 
       <div className="game-controls">
         <button className="btn btn-primary" onClick={handleReset}>
-          🔄 New Game
+          {t.buttons.newGame}
         </button>
         <button className="btn btn-secondary" onClick={handleResetScores}>
-          🔢 Reset Scores
+          {t.buttons.resetScores}
         </button>
       </div>
     </div>

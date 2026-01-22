@@ -1,11 +1,14 @@
 import { TicTacToe } from './components/TicTacToe';
+import { LanguageProvider } from './i18n/LanguageContext';
 import './App.css';
 
 function App() {
   return (
-    <div className="app">
-      <TicTacToe />
-    </div>
+    <LanguageProvider>
+      <div className="app">
+        <TicTacToe />
+      </div>
+    </LanguageProvider>
   );
 }
 

@@ -29,8 +29,11 @@ if %ERRORLEVEL% EQU 0 (
         echo   http://localhost:8000
         echo ========================================
         echo.
+        echo Opening browser in 2 seconds...
         echo Press Ctrl+C to stop the server
         echo.
+        REM Open browser after a short delay
+        start "" cmd /c "timeout /t 2 /nobreak >nul && start http://localhost:8000"
         cd dist
         python -m http.server 8000
         exit /b 0
@@ -47,8 +50,11 @@ if %ERRORLEVEL% EQU 0 (
     echo   http://localhost:8000
     echo ========================================
     echo.
+    echo Opening browser in 2 seconds...
     echo Press Ctrl+C to stop the server
     echo.
+    REM Open browser after a short delay
+    start "" cmd /c "timeout /t 2 /nobreak >nul && start http://localhost:8000"
     cd dist
     python -m http.server 8000
     exit /b 0
@@ -64,8 +70,11 @@ if %ERRORLEVEL% EQU 0 (
     echo   http://localhost:8000
     echo ========================================
     echo.
+    echo Opening browser in 2 seconds...
     echo Press Ctrl+C to stop the server
     echo.
+    REM Open browser after a short delay
+    start "" cmd /c "timeout /t 2 /nobreak >nul && start http://localhost:8000"
     cd dist
     python3 -m http.server 8000
     exit /b 0

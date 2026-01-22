@@ -17,6 +17,21 @@ if [ ! -f "dist/index.html" ]; then
     exit 1
 fi
 
+# Function to open browser
+open_browser() {
+    sleep 2
+    if command -v xdg-open &> /dev/null; then
+        # Linux
+        xdg-open http://localhost:8000 &> /dev/null &
+    elif command -v open &> /dev/null; then
+        # macOS
+        open http://localhost:8000 &> /dev/null &
+    elif command -v wslview &> /dev/null; then
+        # WSL
+        wslview http://localhost:8000 &> /dev/null &
+    fi
+}
+
 # Check for Python 3
 if command -v python3 &> /dev/null; then
     echo "Starting server with Python 3..."
@@ -26,8 +41,11 @@ if command -v python3 &> /dev/null; then
     echo "  http://localhost:8000"
     echo "========================================"
     echo ""
+    echo "Opening browser in 2 seconds..."
     echo "Press Ctrl+C to stop the server"
     echo ""
+    # Open browser in background
+    open_browser &
     cd dist
     python3 -m http.server 8000
     exit 0
@@ -45,8 +63,11 @@ if command -v python &> /dev/null; then
         echo "  http://localhost:8000"
         echo "========================================"
         echo ""
+        echo "Opening browser in 2 seconds..."
         echo "Press Ctrl+C to stop the server"
         echo ""
+        # Open browser in background
+        open_browser &
         cd dist
         python -m http.server 8000
         exit 0
@@ -59,8 +80,11 @@ if command -v python &> /dev/null; then
         echo "  http://localhost:8000"
         echo "========================================"
         echo ""
+        echo "Opening browser in 2 seconds..."
         echo "Press Ctrl+C to stop the server"
         echo ""
+        # Open browser in background
+        open_browser &
         cd dist
         python -m SimpleHTTPServer 8000
         exit 0
